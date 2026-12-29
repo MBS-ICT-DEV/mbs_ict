@@ -12,7 +12,7 @@ const discoverLinks = [
 ];
 
 const quickLinks = [
-  { label: "School Portal", href: "https://portal.mercanbrilliantschools.com.ng", external: true },
+  { label: "School Portal", href: "https://mbsonline.schoolsfocus.net/page/e_portals", external: true },
   { label: "Our Curriculum", href: "/academics" },
   { label: "Students' Experience", href: "/student-life" },
   { label: "Co-curricular Activities", href: "/student-life" },
@@ -103,7 +103,6 @@ export function SiteFooter() {
                 <span className="mt-0.5 text-mbs-hero-muted shrink-0" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.09 10a16 16 0 0 0 5.91 5.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z"/></svg></span>
                 <div>
                   <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-white transition-colors block">{site.phone}</a>
-                  <a href={`tel:${site.phone2.replace(/\s/g, "")}`} className="hover:text-white transition-colors block">{site.phone2}</a>
                 </div>
               </li>
               <li className="flex gap-3">
