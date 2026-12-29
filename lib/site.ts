@@ -5,7 +5,7 @@ export const site = {
   description: "Mercan Brilliant School is located at 6 Ogunjobi Street, Dopemu-Agege, Lagos State.",
   address: "6, Ogunjobi Street, Dopemu-Agege, Lagos State, Nigeria",
   phone: "+234 802 105 9190",
-  email: "info@mbsonline.schoolsfocus.net",
+  email: "",
   website: "https://mbsonline.schoolsfocus.net",
   portal: "https://mbsonline.schoolsfocus.net/page/e_portals",
   socials: {
