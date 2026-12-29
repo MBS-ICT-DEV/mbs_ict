@@ -221,3 +221,8 @@ a {
   font-size: 0.8125rem;
   color: #b42318;
 }
+
+@keyframes mbs-hero-timer {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

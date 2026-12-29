@@ -4,6 +4,8 @@ import { CtaBand, SectionHeading } from "@/components/ui";
 import { HeroSlider } from "@/components/hero-slider";
 import { newsItems, stats, testimonials } from "@/lib/site";
 
+export const instant = false;
+
 export default function Home() {
   const latestNews = newsItems.slice(0, 4);
 

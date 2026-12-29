@@ -11,6 +11,8 @@ type Slide = {
   description?: string;
 };
 
+const SLIDE_DURATION = 5500;
+
 export function HeroSlider({ slides }: { slides: Slide[] }) {
   const [index, setIndex] = useState(0);
   const timer = useRef<number | null>(null);
@@ -28,13 +30,14 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
   }
 
   useEffect(() => {
+    if (timer.current) window.clearInterval(timer.current);
     timer.current = window.setInterval(() => {
       setIndex((i) => (i + 1) % slides.length);
-    }, 5500);
+    }, SLIDE_DURATION);
     return () => {
       if (timer.current) window.clearInterval(timer.current);
     };
-  }, [slides.length]);
+  }, [index, slides.length]);
 
   const slide = slides[index];
 
@@ -88,7 +91,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
       </div>
 
       <div className="absolute bottom-6 left-0 right-0 z-10">
-        <div className="container-shell flex items-center justify-between gap-4">
+        <div className="container-shell">
           <div className="flex items-center gap-2.5">
             {slides.map((s, i) => (
               <button
@@ -101,9 +104,6 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
               />
             ))}
           </div>
-          <p className="text-sm text-white/70 font-medium">
-            <span className="text-white">{String(index + 1).padStart(2, "0")}</span> / {String(slides.length).padStart(2, "0")}
-          </p>
         </div>
       </div>
     </section>

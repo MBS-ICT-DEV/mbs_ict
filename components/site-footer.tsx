@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { NewsletterForm } from "@/components/newsletter-form";
 import { site } from "@/lib/site";
 
 const discoverLinks = [
@@ -108,6 +109,14 @@ export function SiteFooter() {
                 <a href={`mailto:${site.email}`} className="hover:text-white transition-colors break-all">{site.email}</a>
               </li>
             </ul>
+
+            <div className="mt-8">
+              <p className="font-display font-semibold text-base text-white">Newsletter</p>
+              <p className="mt-2 text-sm text-white/65 leading-6">Get school news and updates in your inbox.</p>
+              <div className="mt-4">
+                <NewsletterForm compact />
+              </div>
+            </div>
           </div>
         </div>
 

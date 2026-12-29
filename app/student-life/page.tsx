@@ -22,6 +22,8 @@ const studentLifeGallery = [
   { src: "/images/gallery/gallery-01.jpeg", alt: "Students participating in a school event" },
 ];
 
+export const instant = false;
+
 export default function StudentLifePage() {
   return (
     <>

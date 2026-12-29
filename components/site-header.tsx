@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { CaretDown } from "@phosphor-icons/react";
 import { site } from "@/lib/site";
 
 const discoverItems = [
@@ -29,9 +30,26 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [discoverOpen, setDiscoverOpen] = useState(false);
+  const [mobileDiscoverOpen, setMobileDiscoverOpen] = useState(false);
+  const [prevPath, setPrevPath] = useState(pathname);
+
+  if (prevPath !== pathname) {
+    setPrevPath(pathname);
+    if (open) setOpen(false);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-mbs-outline-soft">
+    <>
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-mbs-outline-soft">
       <div className="container-shell">
         <div className="flex items-center justify-between gap-6 min-h-[82px] py-3">
           <Link href="/" className="flex items-center gap-3 shrink-0" aria-label={site.name}>
@@ -73,7 +91,7 @@ export function SiteHeader() {
                 );
               }
               return (
-                <Link key={link.href} href={link.href} className={`text-[0.92rem] font-medium transition-colors hover:text-mbs-primary ${active ? "text-mbs-primary" : "text-mbs-ink-muted"}`}>
+                <Link key={link.label} href={link.href} className={`text-[0.92rem] font-medium transition-colors hover:text-mbs-primary ${active ? "text-mbs-primary" : "text-mbs-ink-muted"}`}>
                   {link.label}
                 </Link>
               );
@@ -93,36 +111,82 @@ export function SiteHeader() {
         </div>
       </div>
 
+    </header>
+
       {open && (
-        <div id="mobile-nav" className="lg:hidden border-t border-mbs-outline-soft bg-white">
-          <nav className="container-shell py-4 flex flex-col" aria-label="Mobile navigation">
-            {mainLinks.map((link) => {
-              const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
-              if (link.children) {
-                return (
-                  <div key={link.label} className="border-b border-mbs-outline-soft py-2">
-                    <p className="py-2 text-[0.95rem] font-semibold text-mbs-ink">{link.label}</p>
-                    <div className="pl-3 pb-2">
-                      {link.children.map((child) => (
-                        <Link key={child.label} href={child.href} onClick={() => setOpen(false)} className="block py-2 text-[0.9rem] text-mbs-ink-muted hover:text-mbs-primary">
-                          {child.label}
-                        </Link>
-                      ))}
+        <div className="lg:hidden fixed inset-0 z-[70]">
+          <button
+            type="button"
+            aria-label="Close menu"
+            className="absolute inset-0 bg-mbs-ink/40"
+            onClick={() => setOpen(false)}
+          />
+          <div
+            id="mobile-nav"
+            className="absolute top-0 right-0 h-full w-[min(86vw,360px)] bg-white border-l border-mbs-outline-soft shadow-2xl flex flex-col"
+          >
+            <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-mbs-outline-soft">
+              <div className="flex items-center gap-3">
+                <Image src="/logo.png" alt={`${site.name} logo`} width={40} height={40} className="h-10 w-10 object-contain" />
+                <span className="font-display font-semibold text-mbs-ink">Menu</span>
+              </div>
+              <button
+                type="button"
+                aria-label="Close menu"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-mbs-outline text-mbs-ink"
+                onClick={() => setOpen(false)}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                </svg>
+              </button>
+            </div>
+
+            <nav className="flex-1 overflow-y-auto px-5 py-4 flex flex-col" aria-label="Mobile navigation">
+              {mainLinks.map((link) => {
+                const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+                if (link.children) {
+                  return (
+                    <div key={link.label} className="border-b border-mbs-outline-soft">
+                      <button
+                        type="button"
+                        className="w-full flex items-center justify-between gap-3 py-3 text-[0.95rem] font-medium text-mbs-ink"
+                        aria-expanded={mobileDiscoverOpen}
+                        aria-controls="mobile-discover-menu"
+                        onClick={() => setMobileDiscoverOpen((v) => !v)}
+                      >
+                        <span>{link.label}</span>
+                        <CaretDown
+                          size={18}
+                          weight="bold"
+                          className={`shrink-0 text-mbs-ink-muted transition-transform ${mobileDiscoverOpen ? "rotate-180" : ""}`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                      {mobileDiscoverOpen && (
+                        <div id="mobile-discover-menu" className="pl-3 pb-3">
+                          {link.children.map((child) => (
+                            <Link key={child.label} href={child.href} onClick={() => setOpen(false)} className="block py-2 text-[0.9rem] text-mbs-ink-muted hover:text-mbs-primary">
+                              {child.label}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
                     </div>
-                  </div>
+                  );
+                }
+                return (
+                  <Link key={link.label} href={link.href} onClick={() => setOpen(false)} className={`py-3 text-[0.95rem] font-medium border-b border-mbs-outline-soft ${active ? "text-mbs-primary" : "text-mbs-ink"}`}>
+                    {link.label}
+                  </Link>
                 );
-              }
-              return (
-                <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className={`py-3 text-[0.95rem] font-medium border-b border-mbs-outline-soft last:border-b-0 ${active ? "text-mbs-primary" : "text-mbs-ink"}`}>
-                  {link.label}
-                </Link>
-              );
-            })}
-            <a href="https://portal.mercanbrilliantschools.com.ng" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="btn-outline mt-4 w-full">School Portal</a>
-            <Link href="/admissions" onClick={() => setOpen(false)} className="btn-primary mt-3 w-full">Apply for Admission</Link>
-          </nav>
+              })}
+              <a href="https://portal.mercanbrilliantschools.com.ng" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="btn-outline mt-6 w-full">School Portal</a>
+              <Link href="/admissions" onClick={() => setOpen(false)} className="btn-primary mt-3 w-full">Apply for Admission</Link>
+            </nav>
+          </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

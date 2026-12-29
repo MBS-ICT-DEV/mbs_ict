@@ -21,6 +21,8 @@ const upcomingEvents = [
   { month: "SEP", day: "07", title: "First Day of School", detail: "Resumption for the 2027/2028 academic session. Orientation for new students.", category: "Academic" },
 ];
 
+export const instant = false;
+
 export default function NewsPage() {
   const [featured, ...rest] = newsItems;
 

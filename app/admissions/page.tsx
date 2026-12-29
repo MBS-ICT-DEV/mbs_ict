@@ -34,6 +34,8 @@ const requirements = [
   "Immunisation / health record (where available)",
 ];
 
+export const instant = false;
+
 export default function AdmissionsPage() {
   return (
     <>
