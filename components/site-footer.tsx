@@ -40,18 +40,18 @@ export function SiteFooter() {
               </span>
               <div className="leading-tight">
                 <p className="font-display font-bold text-lg text-white uppercase tracking-[0.01em]">Mercan Brilliant</p>
-                <p className="font-display font-bold text-lg text-white uppercase tracking-[0.01em] -mt-1">Schools</p>
+                <p className="font-display font-bold text-lg text-white uppercase tracking-[0.01em] -mt-1">School</p>
               </div>
             </div>
             <p className="mt-6 text-[0.95rem] leading-7 text-white/75 max-w-sm">
-              {site.tagline} A nurturing Lagos school committed to academic excellence, strong character, and a bright future for every child.
+              {site.tagline} Supporting learners to become morally and academically independent, self-sufficient adults.
             </p>
             <div className="mt-6 flex items-center gap-3">
               {[
                 { label: "Facebook", href: site.socials.facebook, icon: "M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" },
                 { label: "Instagram", href: site.socials.instagram, icon: "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zm1.5-4.87h.01M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2z" },
                 { label: "X", href: site.socials.x, icon: "M4 4l11.5 16H20L8.5 4H4zm0 16 6.5-6.5M13.5 10.5 20 4" },
-              ].map((social) => (
+              ].filter((social) => social.href).map((social) => (
                 <a key={social.label} href={social.href} aria-label={social.label} className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/20 text-white/80 hover:bg-white/10 hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={social.icon} /></svg>
                 </a>
@@ -105,10 +105,7 @@ export function SiteFooter() {
                   <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-white transition-colors block">{site.phone}</a>
                 </div>
               </li>
-              <li className="flex gap-3">
-                <span className="mt-0.5 text-mbs-hero-muted shrink-0" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span>
-                <a href={`mailto:${site.email}`} className="hover:text-white transition-colors break-all">{site.email}</a>
-              </li>
+
             </ul>
 
             <div className="mt-8">
