@@ -5,24 +5,26 @@ import { site } from "@/lib/site";
 
 const discoverLinks = [
   { label: "About MBS", href: "/about" },
-  { label: "Management", href: "/about#leadership" },
-  { label: "History & Story", href: "/about" },
-  { label: "Campuses", href: "/contact" },
+  { label: "Management & Leadership", href: "/about#leadership" },
+  { label: "Our Campuses", href: "/about#campus" },
+  { label: "Facilities & Partnerships", href: "/about#campus" },
   { label: "High Flyers", href: "/news" },
 ];
 
 const quickLinks = [
   { label: "School Portal", href: "https://portal.mercanbrilliantschools.com.ng", external: true },
-  { label: "Our Facilities", href: "/about#campus" },
-  { label: "Testimonials", href: "/#testimonials" },
-  { label: "Media Gallery", href: "/student-life" },
   { label: "Our Curriculum", href: "/academics" },
+  { label: "Students' Experience", href: "/student-life" },
+  { label: "Co-curricular Activities", href: "/student-life" },
+  { label: "Media Gallery", href: "/student-life" },
+  { label: "Testimonials", href: "/#testimonials" },
 ];
 
 const admissionsLinks = [
   { label: "Admission Advert", href: "/admissions" },
+  { label: "Admission Requirements", href: "/admissions" },
   { label: "Admission Process", href: "/admissions" },
-  { label: "Apply Now", href: "/admissions#apply" },
+  { label: "Apply Online", href: "/admissions#apply" },
   { label: "FAQs", href: "/admissions#faq" },
 ];
 
@@ -30,7 +32,7 @@ export function SiteFooter() {
   return (
     <footer className="bg-mbs-hero text-white">
       <div className="container-shell section-pad !pb-10">
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.7fr_0.7fr_0.8fr_0.9fr]">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.7fr_0.8fr_0.8fr_0.9fr]">
           <div>
             <div className="flex items-center gap-3">
               <span className="inline-flex h-14 w-14 items-center justify-center rounded-sm bg-white p-1 shrink-0">
@@ -49,9 +51,9 @@ export function SiteFooter() {
                 { label: "Facebook", href: site.socials.facebook, icon: "M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" },
                 { label: "Instagram", href: site.socials.instagram, icon: "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zm1.5-4.87h.01M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2z" },
                 { label: "X", href: site.socials.x, icon: "M4 4l11.5 16H20L8.5 4H4zm0 16 6.5-6.5M13.5 10.5 20 4" },
-              ].map((s) => (
-                <a key={s.label} href={s.href} aria-label={s.label} className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/20 text-white/80 hover:bg-white/10 hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={s.icon} /></svg>
+              ].map((social) => (
+                <a key={social.label} href={social.href} aria-label={social.label} className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/20 text-white/80 hover:bg-white/10 hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={social.icon} /></svg>
                 </a>
               ))}
             </div>
@@ -71,7 +73,7 @@ export function SiteFooter() {
             <ul className="mt-5 space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.label}>
-                  {link.external ? (
+                  {"external" in link && link.external ? (
                     <a href={link.href} target="_blank" rel="noopener noreferrer" className="text-[0.93rem] text-white/72 hover:text-white transition-colors">{link.label}</a>
                   ) : (
                     <Link href={link.href} className="text-[0.93rem] text-white/72 hover:text-white transition-colors">{link.label}</Link>
@@ -113,18 +115,16 @@ export function SiteFooter() {
             <div className="mt-8">
               <p className="font-display font-semibold text-base text-white">Newsletter</p>
               <p className="mt-2 text-sm text-white/65 leading-6">Get school news and updates in your inbox.</p>
-              <div className="mt-4">
-                <NewsletterForm compact />
-              </div>
+              <div className="mt-4"><NewsletterForm compact /></div>
             </div>
           </div>
         </div>
 
         <div className="mt-14 pt-6 border-t border-white/15 flex flex-col sm:flex-row gap-3 justify-between items-start sm:items-center text-sm text-white/55">
-          <p>&copy; 2026 {site.name}. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>
           <div className="flex gap-4">
             <Link href="/contact" className="hover:text-white transition-colors">Contact us</Link>
-            <Link href="/news" className="hover:text-white transition-colors">Newsletter</Link>
+            <Link href="/news" className="hover:text-white transition-colors">News & updates</Link>
           </div>
         </div>
       </div>
