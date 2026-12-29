@@ -1,0 +1,126 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { site } from "@/lib/site";
+
+const discoverItems = [
+  { label: "About MBS", href: "/about" },
+  { label: "History & Story", href: "/about" },
+  { label: "Management", href: "/about#leadership" },
+  { label: "Our Campuses", href: "/contact" },
+  { label: "Facilities", href: "/about#campus" },
+  { label: "Academics / Curriculum", href: "/academics" },
+  { label: "Student Life", href: "/student-life" },
+];
+
+const mainLinks = [
+  { label: "Home", href: "/" },
+  { label: "Discover", href: "/about", children: discoverItems },
+  { label: "Campuses", href: "/contact" },
+  { label: "Admissions", href: "/admissions" },
+  { label: "News & Events", href: "/news" },
+  { label: "Contact", href: "/contact" },
+];
+
+export function SiteHeader() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [discoverOpen, setDiscoverOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-mbs-outline-soft">
+      <div className="container-shell">
+        <div className="flex items-center justify-between gap-6 min-h-[82px] py-3">
+          <Link href="/" className="flex items-center gap-3 shrink-0" aria-label={site.name}>
+            <Image src="/logo.png" alt={`${site.name} logo`} width={52} height={52} className="h-[52px] w-[52px] object-contain" priority />
+            <span className="hidden sm:block leading-tight">
+              <span className="block font-display font-bold text-[1.05rem] text-mbs-ink tracking-[-0.01em]">Mercan Brilliant</span>
+              <span className="block text-[0.72rem] font-semibold tracking-[0.18em] uppercase text-mbs-ink-muted">Schools</span>
+            </span>
+          </Link>
+
+          <nav className="hidden lg:flex items-center gap-7" aria-label="Primary navigation">
+            {mainLinks.map((link) => {
+              const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+              if (link.children) {
+                return (
+                  <div key={link.label} className="relative" onMouseEnter={() => setDiscoverOpen(true)} onMouseLeave={() => setDiscoverOpen(false)}>
+                    <button
+                      type="button"
+                      className={`inline-flex items-center gap-1.5 text-[0.92rem] font-medium transition-colors hover:text-mbs-primary ${active ? "text-mbs-primary" : "text-mbs-ink-muted"}`}
+                      aria-expanded={discoverOpen}
+                      aria-haspopup="true"
+                      onClick={() => setDiscoverOpen((v) => !v)}
+                    >
+                      {link.label}
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" className={`transition-transform ${discoverOpen ? "rotate-180" : ""}`}><path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                    </button>
+                    {discoverOpen && (
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3">
+                        <div className="w-64 bg-white border border-mbs-outline-soft shadow-lg p-3">
+                          {link.children.map((child) => (
+                            <Link key={child.label} href={child.href} className="block px-3 py-2.5 text-sm text-mbs-ink-muted hover:text-mbs-primary hover:bg-mbs-mint-soft transition-colors" onClick={() => setDiscoverOpen(false)}>
+                              {child.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+              return (
+                <Link key={link.href} href={link.href} className={`text-[0.92rem] font-medium transition-colors hover:text-mbs-primary ${active ? "text-mbs-primary" : "text-mbs-ink-muted"}`}>
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="hidden lg:flex items-center gap-3">
+            <Link href="/admissions" className="btn-primary !py-3 !px-5">Apply for Admission</Link>
+          </div>
+
+          <button type="button" className="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-sm border border-mbs-outline text-mbs-ink" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((v) => !v)}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              {open ? <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /> : <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />}
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div id="mobile-nav" className="lg:hidden border-t border-mbs-outline-soft bg-white">
+          <nav className="container-shell py-4 flex flex-col" aria-label="Mobile navigation">
+            {mainLinks.map((link) => {
+              const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+              if (link.children) {
+                return (
+                  <div key={link.label} className="border-b border-mbs-outline-soft py-2">
+                    <p className="py-2 text-[0.95rem] font-semibold text-mbs-ink">{link.label}</p>
+                    <div className="pl-3 pb-2">
+                      {link.children.map((child) => (
+                        <Link key={child.label} href={child.href} onClick={() => setOpen(false)} className="block py-2 text-[0.9rem] text-mbs-ink-muted hover:text-mbs-primary">
+                          {child.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                );
+              }
+              return (
+                <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className={`py-3 text-[0.95rem] font-medium border-b border-mbs-outline-soft last:border-b-0 ${active ? "text-mbs-primary" : "text-mbs-ink"}`}>
+                  {link.label}
+                </Link>
+              );
+            })}
+            <Link href="/admissions" onClick={() => setOpen(false)} className="btn-primary mt-4 w-full">Apply for Admission</Link>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
