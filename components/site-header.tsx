@@ -81,6 +81,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="hidden lg:flex items-center gap-3">
+            <a href="https://portal.mercanbrilliantschools.com.ng" target="_blank" rel="noopener noreferrer" className="btn-outline !py-3 !px-5">School Portal</a>
             <Link href="/admissions" className="btn-primary !py-3 !px-5">Apply for Admission</Link>
           </div>
 
@@ -117,7 +118,8 @@ export function SiteHeader() {
                 </Link>
               );
             })}
-            <Link href="/admissions" onClick={() => setOpen(false)} className="btn-primary mt-4 w-full">Apply for Admission</Link>
+            <a href="https://portal.mercanbrilliantschools.com.ng" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="btn-outline mt-4 w-full">School Portal</a>
+            <Link href="/admissions" onClick={() => setOpen(false)} className="btn-primary mt-3 w-full">Apply for Admission</Link>
           </nav>
         </div>
       )}

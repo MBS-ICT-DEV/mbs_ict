@@ -4,8 +4,14 @@ import Link from "next/link";
 import { CtaBand, PageHero, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Academics",
-  description: "Explore our academic programmes from Nursery to Senior Secondary, built on the Nigerian curriculum and a commitment to excellence.",
+  title: "Academics & Our Curriculum",
+  description: "Explore our curriculum and academic programmes from Nursery to Senior Secondary at Mercan Brilliant Schools, built on the Nigerian curriculum with WAEC, NECO, and BECE preparation.",
+  keywords: ["Mercan Brilliant Schools curriculum", "academics", "Nigerian curriculum school", "WAEC NECO BECE Lagos"],
+  openGraph: {
+    title: "Academics & Our Curriculum | Mercan Brilliant Schools",
+    description: "Discover the Mercan Brilliant Schools curriculum, teaching approach, and academic programmes.",
+    url: "/academics",
+  },
 };
 
 const levels = [
@@ -16,7 +22,7 @@ const levels = [
     description:
       "Our nursery and primary programme nurtures curiosity and confidence in young learners. We focus on literacy, numeracy, science, and social skills through engaging lessons that make learning enjoyable.",
     points: ["Phonics and reading development", "Numeracy and problem-solving", "Creative arts and moral instruction", "Safe, caring classroom environment"],
-    image: "/WhatsApp Image 2026-09-30 at 1.09.26 AM.jpeg",
+    image: "/images/gallery/gallery-04.jpeg",
     alt: "Primary school pupils in class",
   },
   {
@@ -26,7 +32,7 @@ const levels = [
     description:
       "Our junior secondary programme builds on the primary foundation with a broad curriculum that prepares students for the Basic Education Certificate Examination (BECE). Students are encouraged to think critically and take responsibility for their learning.",
     points: ["Broad Nigerian junior secondary curriculum", "BECE preparation and mock examinations", "Practical science and ICT exposure", "Study skills and personal development"],
-    image: "/WhatsApp Image 2026-09-30 at 1.09.31 AM.jpeg",
+    image: "/images/gallery/gallery-10.jpeg",
     alt: "Junior secondary students learning",
   },
   {
@@ -36,7 +42,7 @@ const levels = [
     description:
       "Our senior secondary programme equips students for the West African Senior School Certificate Examination (WAEC) and NECO. With focused teaching across science, arts, and commercial pathways, we help every student pursue their goals.",
     points: ["WAEC and NECO focused preparation", "Science, Arts, and Commercial pathways", "Experienced subject teachers and mentoring", "Career guidance and university readiness"],
-    image: "/WhatsApp Image 2026-09-30 at 1.09.33 AM (1).jpeg",
+    image: "/images/gallery/gallery-14.jpeg",
     alt: "Senior secondary students in a classroom",
   },
 ];
@@ -48,7 +54,7 @@ export default function AcademicsPage() {
         eyebrow="Academics"
         title="A curriculum that challenges, supports, and inspires."
         description="We deliver a strong Nigerian curriculum enriched with practical learning, moral instruction, and the support every student needs to succeed."
-        image="/WhatsApp Image 2026-09-30 at 1.09.27 AM.jpeg"
+        image="/images/gallery/gallery-07.jpeg"
         imageAlt="Students engaged in learning"
       />
 
@@ -73,10 +79,10 @@ export default function AcademicsPage() {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="relative aspect-[3/4] overflow-hidden bg-mbs-canvas">
-              <Image src="/WhatsApp Image 2026-09-30 at 1.09.32 AM.jpeg" alt="Students focused in class" fill className="object-cover" sizes="(min-width: 1024px) 22vw, 50vw" />
+              <Image src="/images/gallery/gallery-13.jpeg" alt="Students focused in class" fill className="object-cover" sizes="(min-width: 1024px) 22vw, 50vw" />
             </div>
             <div className="relative aspect-[3/4] overflow-hidden bg-mbs-canvas mt-8">
-              <Image src="/WhatsApp Image 2026-09-30 at 1.09.34 AM (1).jpeg" alt="Students during a lesson" fill className="object-cover" sizes="(min-width: 1024px) 22vw, 50vw" />
+              <Image src="/images/gallery/gallery-18.jpeg" alt="Students during a lesson" fill className="object-cover" sizes="(min-width: 1024px) 22vw, 50vw" />
             </div>
           </div>
         </div>
@@ -174,7 +180,7 @@ export default function AcademicsPage() {
       <section className="section-pad bg-mbs-canvas">
         <div className="container-shell grid gap-12 lg:grid-cols-2 lg:items-center">
           <div className="relative aspect-[5/4] overflow-hidden bg-mbs-outline-soft">
-            <Image src="/WhatsApp Image 2026-09-30 at 1.09.35 AM (1).jpeg" alt="Students preparing for examinations" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
+            <Image src="/images/gallery/gallery-20.jpeg" alt="Students preparing for examinations" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
           </div>
           <div>
             <SectionHeading

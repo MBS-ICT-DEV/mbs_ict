@@ -21,14 +21,45 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://mercanbrilliantschools.com.ng"),
   title: {
-    default: `${site.name} | Quality Education in Nigeria`,
+    default: `${site.name} | Quality Education in Lagos, Nigeria`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  keywords: [
+    "Mercan Brilliant Schools",
+    "school in Dopemu",
+    "school in Agege",
+    "school in Ayobo",
+    "Lagos private school",
+    "nursery primary secondary school Lagos",
+    "admission in Lagos school",
+    "best school in Agege",
+    "Mercan Brilliant Schools portal",
+  ],
   icons: {
     icon: "/logo.png",
     apple: "/logo.png",
+  },
+  openGraph: {
+    title: `${site.name} | Quality Education in Lagos, Nigeria`,
+    description: site.description,
+    url: "/",
+    siteName: site.name,
+    locale: "en_NG",
+    type: "website",
+    images: [{ url: "/logo.png", width: 216, height: 200, alt: "Mercan Brilliant Schools logo" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} | Quality Education in Lagos, Nigeria`,
+    description: site.description,
+    images: ["/logo.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 

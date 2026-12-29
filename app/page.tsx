@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CtaBand, SectionHeading } from "@/components/ui";
-import { ImageSwiper } from "@/components/image-swiper";
+import { HeroSlider } from "@/components/hero-slider";
 import { newsItems, stats, testimonials } from "@/lib/site";
 
 export default function Home() {
@@ -9,24 +9,37 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero slider */}
-      <section className="bg-mbs-hero">
-        <ImageSwiper
-          aspectClass="aspect-[4/5] sm:aspect-[16/9] lg:aspect-[16/7]"
-          images={[
-            { src: "/edit(bg)windowsalaign well.jpeg", alt: "Students learning at Mercan Brilliant Schools", caption: "Quality Education. Strong Character. Bright Future." },
-            { src: "/WhatsApp Image 2026-09-30 at 1.09.31 AM.jpeg", alt: "Students in class", caption: "Raising brilliant, disciplined, and confident learners." },
-            { src: "/WhatsApp Image 2026-09-30 at 1.09.33 AM (1).jpeg", alt: "Senior students learning", caption: "Preparing learners for excellence in academics and life." },
-            { src: "/band(edit).jpeg", alt: "Students performing at school event", caption: "Beyond academics — talent, culture, and confidence." },
-          ]}
-        />
-      </section>
+      <HeroSlider
+        slides={[
+          {
+            src: "/images/campus/campus-classroom-1.jpeg",
+            alt: "Students learning at Mercan Brilliant Schools",
+            eyebrow: "Welcome to Mercan Brilliant Schools",
+            title: "Quality Education. Strong Character. Bright Future.",
+            description: "A Lagos school committed to academic excellence, discipline, and a nurturing environment where every child can thrive.",
+          },
+          {
+            src: "/images/gallery/gallery-10.jpeg",
+            alt: "Students in class",
+            eyebrow: "Raising Future Leaders",
+            title: "Building Brilliant Minds With Purpose.",
+            description: "Experienced teachers, modern learning, and strong values that prepare learners for success in school and life.",
+          },
+          {
+            src: "/images/gallery/gallery-14.jpeg",
+            alt: "Senior students learning",
+            eyebrow: "Academic Excellence",
+            title: "Where Every Child Is Known and Supported.",
+            description: "From our Dopemu and Ayobo campuses, we help learners grow in confidence, knowledge, and character.",
+          },
+        ]}
+      />
 
       {/* Celebrating Excellence / High Flyers */}
       <section className="section-pad bg-white">
         <div className="container-shell grid gap-10 lg:grid-cols-2 lg:items-center">
           <div className="relative aspect-[5/4] overflow-hidden bg-mbs-canvas">
-            <Image src="/WhatsApp Image 2026-09-30 at 1.09.35 AM.jpeg" alt="Mercan Brilliant Schools students celebrating excellence" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
+            <Image src="/images/gallery/gallery-21.jpeg" alt="Mercan Brilliant Schools students celebrating excellence" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
           </div>
           <div>
             <p className="eyebrow">Celebrating Excellence</p>
@@ -59,7 +72,7 @@ export default function Home() {
             <Link href="/about" className="btn-outline mt-8">Learn more</Link>
           </div>
           <div className="order-1 lg:order-2 relative aspect-[5/4] overflow-hidden bg-mbs-outline-soft">
-            <Image src="/WhatsApp Image 2026-09-30 at 1.09.32 AM (2).jpeg" alt="Students at Mercan Brilliant Schools" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
+            <Image src="/images/gallery/gallery-12.jpeg" alt="Students at Mercan Brilliant Schools" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
           </div>
         </div>
       </section>
@@ -68,7 +81,7 @@ export default function Home() {
       <section className="section-pad bg-white">
         <div className="container-shell grid gap-12 lg:grid-cols-2 lg:items-center">
           <div className="relative aspect-[4/5] overflow-hidden bg-mbs-canvas">
-            <Image src="/Principal.jpeg" alt="Mercan Brilliant Schools leadership" fill className="object-cover object-top" sizes="(min-width: 1024px) 45vw, 100vw" />
+            <Image src="/images/leadership/principal.jpeg" alt="Mercan Brilliant Schools leadership" fill className="object-cover object-top" sizes="(min-width: 1024px) 45vw, 100vw" />
           </div>
           <div>
             <p className="text-sm font-bold tracking-[0.14em] uppercase text-mbs-primary">Welcome to</p>
@@ -147,12 +160,12 @@ export default function Home() {
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { title: "Management Team", href: "/about#leadership", image: "/Principal.jpeg", desc: "Meet the leaders guiding our school." },
-              { title: "Students' Experience", href: "/student-life", image: "/WhatsApp Image 2026-09-30 at 1.09.24 AM.jpeg", desc: "Life beyond the classroom at MBS." },
-              { title: "Media Gallery", href: "/about#campus", image: "/edit(bg).jpeg", desc: "Photos and moments from our campus." },
-              { title: "Co-curricular Activities", href: "/student-life", image: "/band(edit).jpeg", desc: "Clubs, sports, arts, and culture." },
-              { title: "Our Curriculum", href: "/academics", image: "/WhatsApp Image 2026-09-30 at 1.09.27 AM.jpeg", desc: "A strong Nigerian curriculum for every stage." },
-              { title: "Our Campuses", href: "/contact", image: "/edit(bg)windowopened.jpeg", desc: "Visit our Dopemu and Ayobo campuses." },
+              { title: "Management Team", href: "/about#leadership", image: "/images/leadership/principal.jpeg", desc: "Meet the leaders guiding our school." },
+              { title: "Students' Experience", href: "/student-life", image: "/images/gallery/gallery-02.jpeg", desc: "Life beyond the classroom at MBS." },
+              { title: "Media Gallery", href: "/about#campus", image: "/images/campus/campus-building-1.jpeg", desc: "Photos and moments from our campus." },
+              { title: "Co-curricular Activities", href: "/student-life", image: "/images/campus/band.jpeg", desc: "Clubs, sports, arts, and culture." },
+              { title: "Our Curriculum", href: "/academics", image: "/images/gallery/gallery-07.jpeg", desc: "A strong Nigerian curriculum for every stage." },
+              { title: "Our Campuses", href: "/contact", image: "/images/campus/campus-building-3.jpeg", desc: "Visit our Dopemu and Ayobo campuses." },
             ].map((item) => (
               <Link key={item.title} href={item.href} className="group relative min-h-[260px] overflow-hidden bg-mbs-canvas">
                 <Image src={item.image} alt={item.title} fill className="object-cover transition-transform duration-500 group-hover:scale-[1.02]" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />

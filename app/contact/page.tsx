@@ -5,8 +5,14 @@ import { PageHero, SectionHeading } from "@/components/ui";
 import { branches, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
-  description: "Get in touch with Mercan Brilliant Schools. We're here to answer your questions and welcome you to our campus.",
+  title: "Contact Us & Visit Our Campus",
+  description: "Contact Mercan Brilliant Schools or visit our campuses in Dopemu, Agege and Ayobo, Lagos. Call, email, or send a message to our team.",
+  keywords: ["visit Mercan Brilliant Schools campus", "contact Mercan Brilliant Schools", "Dopemu school", "Ayobo school campus"],
+  openGraph: {
+    title: "Contact Us & Visit Our Campus | Mercan Brilliant Schools",
+    description: "Visit Mercan Brilliant Schools in Dopemu, Agege or Ayobo, Lagos. Get directions and contact our team.",
+    url: "/contact",
+  },
 };
 
 export default function ContactPage() {
@@ -16,7 +22,7 @@ export default function ContactPage() {
         eyebrow="Contact us"
         title="We’d love to hear from you."
         description="Whether you have a question about admissions, academics, or school life, our team is here to help. Reach out or plan a visit to our campus."
-        image="/edit(bg)windowopened.jpeg"
+        image="/images/campus/campus-building-3.jpeg"
         imageAlt="Mercan Brilliant Schools campus"
       />
 

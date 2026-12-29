@@ -78,21 +78,21 @@ export const programmes = [
     description:
       "A strong foundation in literacy, numeracy, and character, delivered through engaging, age-appropriate learning.",
     href: "/academics#primary",
-    image: "/WhatsApp Image 2026-09-30 at 1.09.26 AM.jpeg",
+    image: "/images/gallery/gallery-04.jpeg",
   },
   {
     title: "Junior Secondary",
     description:
       "A broad curriculum that builds confidence, critical thinking, and readiness for BECE and higher studies.",
     href: "/academics#junior",
-    image: "/WhatsApp Image 2026-09-30 at 1.09.31 AM.jpeg",
+    image: "/images/gallery/gallery-10.jpeg",
   },
   {
     title: "Senior Secondary",
     description:
       "Focused preparation for WAEC and NECO with science, arts, and commercial pathways guided by experienced teachers.",
     href: "/academics#senior",
-    image: "/WhatsApp Image 2026-09-30 at 1.09.33 AM (1).jpeg",
+    image: "/images/gallery/gallery-14.jpeg",
   },
 ];
 
@@ -133,22 +133,22 @@ export const facilities = [
   {
     title: "Science Laboratories",
     description: "Practical learning spaces for physics, chemistry, and biology.",
-    image: "/WhatsApp Image 2026-09-30 at 1.09.32 AM (1).jpeg",
+    image: "/images/gallery/gallery-11.jpeg",
   },
   {
     title: "ICT & Computer Lab",
     description: "Digital skills training with modern computing resources.",
-    image: "/WhatsApp Image 2026-09-30 at 1.09.34 AM.jpeg",
+    image: "/images/gallery/gallery-19.jpeg",
   },
   {
     title: "Library & Resource Centre",
     description: "A quiet space that encourages reading, research, and discovery.",
-    image: "/WhatsApp Image 2026-09-30 at 1.09.27 AM (1).jpeg",
+    image: "/images/gallery/gallery-05.jpeg",
   },
   {
     title: "Sports & Recreation",
     description: "Facilities that promote fitness, teamwork, and healthy competition.",
-    image: "/band(edit).jpeg",
+    image: "/images/campus/band.jpeg",
   },
 ];
 
@@ -181,7 +181,7 @@ export const newsItems = [
     category: "Admissions",
     excerpt:
       "Applications are now open for the new academic session. Prospective families are invited to apply and schedule a campus visit.",
-    image: "/edit(bg)windowopened.jpeg",
+    image: "/images/campus/campus-building-3.jpeg",
     featured: true,
   },
   {
@@ -191,7 +191,7 @@ export const newsItems = [
     category: "Academics",
     excerpt:
       "Our students showcased innovative projects and earned top honours, reflecting our commitment to practical, hands-on learning.",
-    image: "/WhatsApp Image 2026-09-30 at 1.09.32 AM (2).jpeg",
+    image: "/images/gallery/gallery-12.jpeg",
     featured: false,
   },
   {
@@ -201,7 +201,7 @@ export const newsItems = [
     category: "Student Life",
     excerpt:
       "Learners celebrated Nigeria's rich cultural diversity through music, dance, drama, and traditional displays.",
-    image: "/band(edit).jpeg",
+    image: "/images/campus/band.jpeg",
     featured: false,
   },
   {
@@ -211,7 +211,7 @@ export const newsItems = [
     category: "Achievements",
     excerpt:
       "Our graduating class recorded an impressive pass rate, a testament to the dedication of our students and teachers.",
-    image: "/WhatsApp Image 2026-09-30 at 1.09.35 AM.jpeg",
+    image: "/images/gallery/gallery-21.jpeg",
     featured: false,
   },
 ];
@@ -220,36 +220,36 @@ export const leadership = [
   {
     name: "Mrs. Ogunleye",
     role: "Principal",
-    image: "/Principal.jpeg",
+    image: "/images/leadership/principal.jpeg",
     bio: "Provides strategic leadership and upholds our culture of academic excellence and discipline.",
   },
   {
     name: "Mr. Adebayo",
     role: "Head Teacher, Primary",
-    image: "/Head Teacher Primary HQ.jpeg",
+    image: "/images/leadership/head-teacher-primary.jpeg",
     bio: "Leads our primary school with a focus on strong foundations and joyful learning.",
   },
   {
     name: "Mrs. Lawal",
     role: "Education Secretary",
-    image: "/Education Secretary.jpeg",
+    image: "/images/leadership/education-secretary.jpeg",
     bio: "Coordinates academic administration and ensures smooth communication with parents.",
   },
   {
     name: "Mr. Okonkwo",
     role: "Head of Activities",
-    image: "/Head Of Activites.jpeg",
+    image: "/images/leadership/head-of-activities.jpeg",
     bio: "Champions co-curricular programmes that build teamwork, talent, and confidence.",
   },
 ];
 
 export const galleryImages = [
-  { src: "/edit(bg)windowsalaign well.jpeg", alt: "Students in a bright classroom environment" },
-  { src: "/WhatsApp Image 2026-09-30 at 1.09.21 AM.jpeg", alt: "Students during a school activity" },
-  { src: "/WhatsApp Image 2026-09-30 at 1.09.27 AM.jpeg", alt: "Learners engaged in class" },
-  { src: "/WhatsApp Image 2026-09-30 at 1.09.29 AM.jpeg", alt: "School learning session" },
-  { src: "/WhatsApp Image 2026-09-30 at 1.09.33 AM (2).jpeg", alt: "Students collaborating" },
-  { src: "/WhatsApp Image 2026-09-30 at 1.09.36 AM (1).jpeg", alt: "School community moment" },
+  { src: "/images/campus/campus-classroom-1.jpeg", alt: "Students in a bright classroom environment" },
+  { src: "/images/gallery/gallery-01.jpeg", alt: "Students during a school activity" },
+  { src: "/images/gallery/gallery-07.jpeg", alt: "Learners engaged in class" },
+  { src: "/images/gallery/gallery-08.jpeg", alt: "School learning session" },
+  { src: "/images/gallery/gallery-15.jpeg", alt: "Students collaborating" },
+  { src: "/images/gallery/gallery-22.jpeg", alt: "School community moment" },
 ];
 
 export const faqs = [

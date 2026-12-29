@@ -11,10 +11,10 @@ const discoverLinks = [
 ];
 
 const quickLinks = [
+  { label: "School Portal", href: "https://portal.mercanbrilliantschools.com.ng", external: true },
   { label: "Our Facilities", href: "/about#campus" },
   { label: "Testimonials", href: "/#testimonials" },
   { label: "Media Gallery", href: "/student-life" },
-  { label: "Student Life", href: "/student-life" },
   { label: "Our Curriculum", href: "/academics" },
 ];
 
@@ -69,7 +69,13 @@ export function SiteFooter() {
             <p className="font-display font-semibold text-base text-white">Quick Links</p>
             <ul className="mt-5 space-y-3">
               {quickLinks.map((link) => (
-                <li key={link.label}><Link href={link.href} className="text-[0.93rem] text-white/72 hover:text-white transition-colors">{link.label}</Link></li>
+                <li key={link.label}>
+                  {link.external ? (
+                    <a href={link.href} target="_blank" rel="noopener noreferrer" className="text-[0.93rem] text-white/72 hover:text-white transition-colors">{link.label}</a>
+                  ) : (
+                    <Link href={link.href} className="text-[0.93rem] text-white/72 hover:text-white transition-colors">{link.label}</Link>
+                  )}
+                </li>
               ))}
             </ul>
           </div>

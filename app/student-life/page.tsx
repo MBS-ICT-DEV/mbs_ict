@@ -6,15 +6,20 @@ import { Gallery } from "@/components/gallery";
 export const metadata: Metadata = {
   title: "Student Life",
   description: "Discover life beyond the classroom at Mercan Brilliant Schools — clubs, sports, arts, leadership, and memorable experiences.",
+  openGraph: {
+    title: "Student Life | Mercan Brilliant Schools",
+    description: "Explore clubs, sports, arts, culture, and student experiences at Mercan Brilliant Schools.",
+    url: "/student-life",
+  },
 };
 
 const studentLifeGallery = [
-  { src: "/band(edit).jpeg", alt: "Students performing in the school band" },
-  { src: "/WhatsApp Image 2026-09-30 at 1.09.24 AM.jpeg", alt: "Students during a school activity" },
-  { src: "/WhatsApp Image 2026-09-30 at 1.09.29 AM.jpeg", alt: "Students in a learning session" },
-  { src: "/WhatsApp Image 2026-09-30 at 1.09.33 AM (2).jpeg", alt: "Students collaborating together" },
-  { src: "/WhatsApp Image 2026-09-30 at 1.09.36 AM (1).jpeg", alt: "A school community moment" },
-  { src: "/WhatsApp Image 2026-09-30 at 1.09.21 AM.jpeg", alt: "Students participating in a school event" },
+  { src: "/images/campus/band.jpeg", alt: "Students performing in the school band" },
+  { src: "/images/gallery/gallery-02.jpeg", alt: "Students during a school activity" },
+  { src: "/images/gallery/gallery-08.jpeg", alt: "Students in a learning session" },
+  { src: "/images/gallery/gallery-15.jpeg", alt: "Students collaborating together" },
+  { src: "/images/gallery/gallery-22.jpeg", alt: "A school community moment" },
+  { src: "/images/gallery/gallery-01.jpeg", alt: "Students participating in a school event" },
 ];
 
 export default function StudentLifePage() {
@@ -24,7 +29,7 @@ export default function StudentLifePage() {
         eyebrow="Student life"
         title="A vibrant community where students grow in every way."
         description="Life at MBS goes beyond academics. We create opportunities for students to explore their talents, build friendships, and develop the confidence to lead."
-        image="/band(edit).jpeg"
+        image="/images/campus/band.jpeg"
         imageAlt="Students performing at a school event"
       />
 
@@ -47,7 +52,7 @@ export default function StudentLifePage() {
             </div>
           </div>
           <div className="relative aspect-[5/4] overflow-hidden bg-mbs-canvas">
-            <Image src="/WhatsApp Image 2026-09-30 at 1.09.32 AM (1).jpeg" alt="Students engaged in a school activity" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
+            <Image src="/images/gallery/gallery-11.jpeg" alt="Students engaged in a school activity" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
           </div>
         </div>
       </section>
@@ -64,7 +69,7 @@ export default function StudentLifePage() {
           <div className="mt-12 grid gap-8 lg:grid-cols-2">
             <div className="bg-white border border-mbs-outline-soft overflow-hidden">
               <div className="relative aspect-[16/9] bg-mbs-outline-soft">
-                <Image src="/WhatsApp Image 2026-09-30 at 1.09.33 AM.jpeg" alt="Students participating in club activities" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
+                <Image src="/images/gallery/gallery-17.jpeg" alt="Students participating in club activities" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
               </div>
               <div className="p-7 md:p-8">
                 <p className="eyebrow">Clubs & societies</p>
@@ -83,7 +88,7 @@ export default function StudentLifePage() {
 
             <div className="bg-white border border-mbs-outline-soft overflow-hidden">
               <div className="relative aspect-[16/9] bg-mbs-outline-soft">
-                <Image src="/WhatsApp Image 2026-09-30 at 1.09.36 AM.jpeg" alt="Students during sports activities" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
+                <Image src="/images/gallery/gallery-23.jpeg" alt="Students during sports activities" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
               </div>
               <div className="p-7 md:p-8">
                 <p className="eyebrow">Sports & athletics</p>
@@ -107,7 +112,7 @@ export default function StudentLifePage() {
       <section className="section-pad bg-white">
         <div className="container-shell grid gap-12 lg:grid-cols-2 lg:items-center">
           <div className="relative aspect-[4/5] overflow-hidden bg-mbs-canvas">
-            <Image src="/band(edit).jpeg" alt="Students performing music at a school event" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
+            <Image src="/images/campus/band.jpeg" alt="Students performing music at a school event" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
           </div>
           <div>
             <SectionHeading

@@ -7,6 +7,11 @@ import { newsItems } from "@/lib/site";
 export const metadata: Metadata = {
   title: "News & Events",
   description: "Stay up to date with the latest news, announcements, and events at Mercan Brilliant Schools.",
+  openGraph: {
+    title: "News & Events | Mercan Brilliant Schools",
+    description: "Latest school news, updates, and events from Mercan Brilliant Schools.",
+    url: "/news",
+  },
 };
 
 const upcomingEvents = [
@@ -25,7 +30,7 @@ export default function NewsPage() {
         eyebrow="News & events"
         title="Stories and moments from our school community."
         description="Keep up with the latest announcements, achievements, and upcoming events at Mercan Brilliant Schools."
-        image="/WhatsApp Image 2026-09-30 at 1.09.35 AM.jpeg"
+        image="/images/gallery/gallery-21.jpeg"
         imageAlt="Students at a school event"
       />
 
@@ -116,9 +121,9 @@ export default function NewsPage() {
           />
           <div className="mt-12 grid gap-8 md:grid-cols-3">
             {[
-              { title: "Academic Activities", description: "From science fairs to quiz competitions, our students are always learning and pushing boundaries.", image: "/WhatsApp Image 2026-09-30 at 1.09.32 AM (2).jpeg", href: "/academics" },
-              { title: "Sports News", description: "Inter-house competitions and sporting events that build teamwork and school spirit.", image: "/WhatsApp Image 2026-09-30 at 1.09.36 AM.jpeg", href: "/student-life" },
-              { title: "School Calendar", description: "Stay informed about term dates, assessments, events, and important school activities.", image: "/edit(bg).jpeg", href: "/contact" },
+              { title: "Academic Activities", description: "From science fairs to quiz competitions, our students are always learning and pushing boundaries.", image: "/images/gallery/gallery-12.jpeg", href: "/academics" },
+              { title: "Sports News", description: "Inter-house competitions and sporting events that build teamwork and school spirit.", image: "/images/gallery/gallery-23.jpeg", href: "/student-life" },
+              { title: "School Calendar", description: "Stay informed about term dates, assessments, events, and important school activities.", image: "/images/campus/campus-building-1.jpeg", href: "/contact" },
             ].map((card) => (
               <Link key={card.title} href={card.href} className="group block">
                 <div className="relative aspect-[4/3] overflow-hidden bg-mbs-canvas">

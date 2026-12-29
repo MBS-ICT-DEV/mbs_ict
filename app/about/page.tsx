@@ -6,7 +6,12 @@ import { branches, galleryImages, leadership, site, values } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Learn about Mercan Brilliant Schools in Dopemu, Agege, Lagos — our mission, values, campuses, and the team dedicated to nurturing every learner.",
+  description: "Learn about Mercan Brilliant Schools in Dopemu, Agege, Lagos — our mission, values, campuses, history, and leadership team.",
+  openGraph: {
+    title: "About Mercan Brilliant Schools",
+    description: "Discover our story, values, leadership, and campuses in Dopemu and Ayobo, Lagos.",
+    url: "/about",
+  },
 };
 
 export default function AboutPage() {
@@ -16,7 +21,7 @@ export default function AboutPage() {
         eyebrow="About our school"
         title="A place where character and excellence grow together."
         description="Mercan Brilliant Schools is committed to raising disciplined, confident learners who are prepared for academic success and life beyond the classroom."
-        image="/edit(bg)nonai.jpeg"
+        image="/images/campus/campus-building-2.jpeg"
         imageAlt="Mercan Brilliant Schools campus environment"
       />
 
@@ -40,7 +45,7 @@ export default function AboutPage() {
           </div>
           <div className="relative">
             <div className="relative aspect-[5/4] overflow-hidden bg-mbs-canvas">
-              <Image src="/WhatsApp Image 2026-09-30 at 1.09.31 AM (1).jpeg" alt="Students learning together at Mercan Brilliant Schools" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
+              <Image src="/images/gallery/gallery-09.jpeg" alt="Students learning together at Mercan Brilliant Schools" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
             </div>
             <div className="hidden md:block absolute -bottom-5 -left-5 bg-mbs-mint-soft border border-mbs-outline-soft p-6 max-w-[280px]">
               <p className="font-display text-3xl font-bold text-mbs-primary">15+</p>
@@ -54,7 +59,7 @@ export default function AboutPage() {
       <section className="section-pad bg-mbs-canvas">
         <div className="container-shell grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <div className="relative aspect-[4/5] overflow-hidden bg-mbs-outline-soft">
-            <Image src="/WhatsApp Image 2026-09-30 at 1.09.26 AM (1).jpeg" alt="A school gathering at Mercan Brilliant Schools" fill className="object-cover" sizes="(min-width: 1024px) 40vw, 100vw" />
+            <Image src="/images/gallery/gallery-03.jpeg" alt="A school gathering at Mercan Brilliant Schools" fill className="object-cover" sizes="(min-width: 1024px) 40vw, 100vw" />
           </div>
           <div>
             <SectionHeading
@@ -145,7 +150,7 @@ export default function AboutPage() {
       <section className="section-pad bg-white">
         <div className="container-shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           <div className="relative aspect-[4/5] overflow-hidden bg-mbs-canvas">
-            <Image src="/Principal.jpeg" alt="The Principal of Mercan Brilliant Schools" fill className="object-cover object-top" sizes="(min-width: 1024px) 38vw, 100vw" />
+            <Image src="/images/leadership/principal.jpeg" alt="The Principal of Mercan Brilliant Schools" fill className="object-cover object-top" sizes="(min-width: 1024px) 38vw, 100vw" />
           </div>
           <div>
             <SectionHeading
@@ -217,7 +222,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="relative aspect-[5/4] overflow-hidden bg-mbs-canvas">
-            <Image src="/WhatsApp Image 2026-09-30 at 1.09.33 AM (3).jpeg" alt="Teacher engaging with students in class" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
+            <Image src="/images/gallery/gallery-16.jpeg" alt="Teacher engaging with students in class" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
           </div>
         </div>
       </section>

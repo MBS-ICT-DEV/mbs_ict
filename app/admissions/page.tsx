@@ -8,8 +8,14 @@ import { CtaBand, PageHero, SectionHeading } from "@/components/ui";
 import { faqs, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Admissions",
-  description: "Apply to Mercan Brilliant Schools. Learn about our admission requirements, process, and key dates for the 2027/2028 session.",
+  title: "Admissions & Admission Process",
+  description: "Apply to Mercan Brilliant Schools for the 2027/2028 session. See admission requirements, process, fees guidance, timeline, FAQs, and apply online.",
+  keywords: ["Mercan Brilliant Schools admission", "admission process", "school admission Lagos", "Agege school admission", "2027/2028 admission"],
+  openGraph: {
+    title: "Admissions & Admission Process | Mercan Brilliant Schools",
+    description: "Apply for the 2027/2028 academic session at Mercan Brilliant Schools. View requirements, process, and apply online.",
+    url: "/admissions",
+  },
 };
 
 const steps = [
@@ -35,7 +41,7 @@ export default function AdmissionsPage() {
         eyebrow="Admissions"
         title="Begin your child's journey at MBS."
         description="We welcome applications from families who value academic excellence, discipline, and a supportive learning community. Admissions for the 2027/2028 session are now open."
-        image="/edit(bg)windowopened.jpeg"
+        image="/images/campus/campus-building-3.jpeg"
         imageAlt="School building at Mercan Brilliant Schools"
       />
 
@@ -62,7 +68,7 @@ export default function AdmissionsPage() {
             </div>
           </div>
           <div className="relative aspect-[5/4] overflow-hidden bg-mbs-canvas">
-            <Image src="/WhatsApp Image 2026-09-30 at 1.09.27 AM (2).jpeg" alt="Students at Mercan Brilliant Schools" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
+            <Image src="/images/gallery/gallery-06.jpeg" alt="Students at Mercan Brilliant Schools" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
           </div>
         </div>
       </section>
