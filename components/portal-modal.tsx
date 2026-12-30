@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { canShowModal, markModalShown } from "@/lib/modal-schedule";
 
 const STORAGE_KEY = "mbs-portal-modal-dismissed";
 
@@ -13,7 +14,11 @@ export function PortalModal() {
     } catch {
       // ignore storage errors
     }
-    const t = window.setTimeout(() => setOpen(true), 12000);
+    const t = window.setTimeout(() => {
+      if (!canShowModal()) return;
+      markModalShown();
+      setOpen(true);
+    }, 12000);
     return () => window.clearTimeout(t);
   }, []);
 

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { canShowModal, markModalShown } from "@/lib/modal-schedule";
 
 const STORAGE_KEY = "mbs-admission-modal-2027-2028";
 
@@ -14,7 +15,11 @@ export function AdmissionModal() {
     } catch {
       // ignore storage errors
     }
-    const t = window.setTimeout(() => setOpen(true), 800);
+    const t = window.setTimeout(() => {
+      if (!canShowModal()) return;
+      markModalShown();
+      setOpen(true);
+    }, 800);
     return () => window.clearTimeout(t);
   }, []);
 

@@ -137,7 +137,11 @@ export const faqs = [
   },
   {
     question: "How can I contact the school?",
-    answer: "Call 08021059190 or use the contact information on the school's online portal.",
+    answer: "Call 08021059190 or 08060872643, or email admission@mercanbrilliantschools.com.ng.",
+  },
+  {
+    question: "How can I contact ICT support?",
+    answer: "For ICT support, call 08075351824 or email ict@mercanbrilliantschools.com.ng.",
   },
   {
     question: "What can parents access through the parent portal?",

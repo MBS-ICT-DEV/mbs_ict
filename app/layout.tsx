@@ -6,6 +6,7 @@ import { AnnouncementBar } from "@/components/announcement-bar";
 import { BackToTop } from "@/components/back-to-top";
 import { NewsletterModal } from "@/components/newsletter-modal";
 import { PortalModal } from "@/components/portal-modal";
+import { SplashScreen } from "@/components/splash-screen";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { TopBar } from "@/components/top-bar";
@@ -71,9 +72,32 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "School",
+    name: site.name,
+    url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://mercanbrilliantschools.com.ng",
+    logo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://mercanbrilliantschools.com.ng"}/logo.png`,
+    telephone: site.phone,
+    email: site.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "6, Ogunjobi Street, Dopemu-Agege",
+      addressLocality: "Lagos",
+      addressRegion: "Lagos State",
+      addressCountry: "NG",
+    },
+    sameAs: [site.portal].filter(Boolean),
+  };
+
   return (
     <html lang="en" className={`${inter.variable} ${jakarta.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-white text-mbs-ink">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <SplashScreen />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-mbs-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-sm"

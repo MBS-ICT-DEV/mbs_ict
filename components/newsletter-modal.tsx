@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { NewsletterForm } from "@/components/newsletter-form";
+import { canShowModal, markModalShown } from "@/lib/modal-schedule";
 
 const STORAGE_KEY = "mbs-newsletter-modal-dismissed";
 
@@ -14,7 +15,11 @@ export function NewsletterModal() {
     } catch {
       // ignore storage errors
     }
-    const t = window.setTimeout(() => setOpen(true), 18000);
+    const t = window.setTimeout(() => {
+      if (!canShowModal()) return;
+      markModalShown();
+      setOpen(true);
+    }, 18000);
     return () => window.clearTimeout(t);
   }, []);
 

@@ -151,9 +151,10 @@ export function SiteFooter() {
 
         <div className="mt-14 pt-6 border-t border-white/15 flex flex-col sm:flex-row gap-3 justify-between items-start sm:items-center text-sm text-white/55">
           <p>&copy; 2026 {site.name}. All rights reserved.</p>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-4">
             <Link href="/contact" className="hover:text-white transition-colors">Contact us</Link>
             <Link href="/news" className="hover:text-white transition-colors">News & updates</Link>
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy & Policy</Link>
           </div>
         </div>
       </div>
