@@ -47,8 +47,6 @@ const levels = [
   },
 ];
 
-export const instant = false;
-
 export default function AcademicsPage() {
   return (
     <>

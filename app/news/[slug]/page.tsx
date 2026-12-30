@@ -41,8 +41,6 @@ const bodyBySlug: Record<string, string[]> = {
   ],
 };
 
-export const instant = false;
-
 export default async function NewsArticlePage({ params }: Props) {
   const { slug } = await params;
   const item = newsItems.find((n) => n.slug === slug);

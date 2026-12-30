@@ -7,8 +7,6 @@ export const metadata: Metadata = {
   description: "Contact Mercan Brilliant School ICT support.",
 };
 
-export const instant = false;
-
 export default function IctContactPage() {
   return (
     <section className="section-pad bg-white">

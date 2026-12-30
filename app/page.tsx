@@ -3,6 +3,8 @@ import Link from "next/link";
 import { CtaBand, SectionHeading } from "@/components/ui";
 import { HeroSlider } from "@/components/hero-slider";
 
+export const dynamic = "force-dynamic";
+
 const discovery = [
   { title: "Get to Know MBS", eyebrow: "ABOUT OUR SCHOOL", description: "Learn about Mercan Brilliant School, our purpose, and the learning community at 6 Ogunjobi Street, Dopemu, Lagos.", image: "/images/leadership/education-secretary.jpeg", alt: "Mercan Brilliant School education secretary", href: "/about", action: "About the school" },
   { title: "Our Learning Environment", eyebrow: "SCHOOL LIFE", description: "See real moments from lessons, teacher support, student activities, and everyday school life.", image: "/images/gallery/gallery-15.jpeg", alt: "Students gathered in the school courtyard", href: "/student-life", action: "Explore school life" },

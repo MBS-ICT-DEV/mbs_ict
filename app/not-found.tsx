@@ -10,8 +10,6 @@ const links = [
   { label: "Contact / Visit Campus", href: "/contact" },
 ];
 
-export const instant = false;
-
 export default function NotFound() {
   return (
     <section className="section-pad bg-white">

@@ -15,8 +15,6 @@ export const metadata: Metadata = {
   },
 };
 
-export const instant = false;
-
 const sections = [
   {
     title: "Information we may collect",
