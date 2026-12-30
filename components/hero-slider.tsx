@@ -47,7 +47,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
         {slides.map((s, i) => (
           <div
             key={s.src + i}
-            className={`absolute inset-0 bg-cover bg-center transition-opacity duration-700 ${i === index ? "opacity-100" : "opacity-0"}`}
+            className={`absolute inset-0 bg-cover bg-[center_20%] transition-opacity duration-700 ${i === index ? "opacity-100" : "opacity-0"}`}
             style={{ backgroundImage: `url("${encodeURI(s.src)}")` }}
             aria-hidden={i !== index}
           />

@@ -1,31 +1,59 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CtaBand, SectionHeading } from "@/components/ui";
+import { HeroSlider } from "@/components/hero-slider";
 
 const discovery = [
-  { title: "Get to Know MBS", eyebrow: "ABOUT OUR SCHOOL", description: "Learn about Mercan Brilliant School, our purpose, and the learning community at 6 Ogunjobi Street, Dopemu, Lagos.", image: "/images/leadership/principal.jpeg", alt: "School leadership portrait", href: "/about", action: "About the school" },
+  { title: "Get to Know MBS", eyebrow: "ABOUT OUR SCHOOL", description: "Learn about Mercan Brilliant School, our purpose, and the learning community at 6 Ogunjobi Street, Dopemu, Lagos.", image: "/images/leadership/education-secretary.jpeg", alt: "Mercan Brilliant School education secretary", href: "/about", action: "About the school" },
   { title: "Our Learning Environment", eyebrow: "SCHOOL LIFE", description: "See real moments from lessons, teacher support, student activities, and everyday school life.", image: "/images/gallery/gallery-15.jpeg", alt: "Students gathered in the school courtyard", href: "/student-life", action: "Explore school life" },
   { title: "Our Mission & Vision", eyebrow: "OUR PURPOSE", description: "We aim to raise morally and academically independent, self-sufficient adults who contribute responsibly to the global community.", image: "/images/gallery/gallery-22.jpeg", alt: "Mercan Brilliant School mission and vision graphic", href: "/about#mission-vision", action: "Read our mission" },
 ];
 
 const schoolLinks = [
-  { title: "Parent Portal", detail: "Parents and guardians can access fees, payments, results, attendance, school announcements, and communication with teachers.", href: "https://mbsonline.schoolsfocus.net/page/e_portals", image: "/images/gallery/gallery-18.jpeg", alt: "Teacher supporting a pupil" },
-  { title: "Students Portal", detail: "Registered students can access lesson notes, assignments, homework, projects, CBT practice, timetables, and school updates.", href: "https://mbsonline.schoolsfocus.net/page/e_portals", image: "/images/gallery/gallery-23.jpeg", alt: "Students studying at their desks" },
-  { title: "Curriculum Resources", detail: "The school's online curriculum area provides documents and printable learning resources.", href: "https://mbsonline.schoolsfocus.net/page/curriculum", image: "/images/gallery/gallery-16.jpeg", alt: "Students reading and studying" },
+  { title: "Parent Portal", detail: "Parents and guardians can access fees, payments, results, attendance, school announcements, and communication with teachers.", href: "https://portal.mercanbrilliantschools.com.ng", image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80", alt: "Parent using a laptop to access school information" },
+  { title: "Students Portal", detail: "Registered students can access lesson notes, assignments, homework, projects, CBT practice, timetables, and school updates.", href: "https://portal.mercanbrilliantschools.com.ng", image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80", alt: "Student studying with learning materials" },
+  { title: "Pay School Fees", detail: "Pay your fees conveniently via the school portal.", href: "https://portal.mercanbrilliantschools.com.ng", image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80", alt: "Online payment with card and laptop" },
+  { title: "Curriculum Resources", detail: "The school's online curriculum area provides documents and printable learning resources.", href: "https://mbsonline.schoolsfocus.net/page/curriculum", image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1200&q=80", alt: "Books and study materials on a desk" },
 ];
 
 const popularLinks = [
-  { title: "School E-Portals", href: "https://mbsonline.schoolsfocus.net/page/e_portals", image: "/images/gallery/gallery-18.jpeg" },
-  { title: "Curriculum", href: "https://mbsonline.schoolsfocus.net/page/curriculum", image: "/images/gallery/gallery-16.jpeg" },
+  { title: "School E-Portals", href: "https://portal.mercanbrilliantschools.com.ng", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" },
+  { title: "Curriculum", href: "https://mbsonline.schoolsfocus.net/page/curriculum", image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=80" },
   { title: "School Gallery", href: "/student-life", image: "/images/gallery/gallery-05.jpeg" },
-  { title: "Contact the School", href: "/contact", image: "/images/gallery/gallery-14.jpeg" },
-  { title: "Admissions Enquiries", href: "/admissions", image: "/images/gallery/gallery-01.jpeg" },
+  { title: "Contact the School", href: "/contact", image: "https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&w=1200&q=80" },
+  { title: "Admissions Enquiries", href: "/admissions", image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80" },
   { title: "Our Mission & Vision", href: "/about#mission-vision", image: "/images/gallery/gallery-22.jpeg" },
 ];
 
 export default function Home() {
   return (
     <>
+      <HeroSlider
+        slides={[
+          {
+            src: "/images/campus/campus-classroom-1.jpeg",
+            alt: "Students learning at Mercan Brilliant School",
+            eyebrow: "Welcome to Mercan Brilliant School",
+            title: "Quality Education. Strong Character. Bright Future.",
+            description: "A Lagos school committed to academic excellence, discipline, and a nurturing environment where every child can thrive.",
+          },
+          {
+            src: "/images/gallery/gallery-04.jpeg",
+            alt: "Students in class at Mercan Brilliant School",
+            eyebrow: "Raising Future Leaders",
+            title: "Building Brilliant Minds With Purpose.",
+            description: "Experienced teachers, supportive learning, and strong values that prepare learners for success in school and life.",
+          },
+          {
+            src: "/images/gallery/gallery-14.jpeg",
+            alt: "Students learning together",
+            eyebrow: "Academic Excellence",
+            title: "Where Every Child Is Known and Supported.",
+            description: "From our Dopemu and Ayobo campuses, we help learners grow in confidence, knowledge, and character.",
+          },
+        ]}
+      />
+
       {/* Admission notice — no unverified session or deadline is advertised. */}
       <section className="bg-mbs-primary text-white">
         <div className="container-shell py-8 md:py-10 grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center">
@@ -35,8 +63,8 @@ export default function Home() {
             <p className="mt-3 max-w-3xl text-sm md:text-base leading-7 text-white/85">Contact the school to ask about available classes, admission requirements, and the application process.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/admissions" className="inline-flex items-center justify-center bg-white px-6 py-3.5 text-sm font-semibold text-mbs-primary hover:bg-mbs-mint-soft transition-colors">Admission enquiries</Link>
-            <Link href="/contact" className="inline-flex items-center justify-center border border-white/60 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors">Contact the school</Link>
+            <Link href="/admissions" className="inline-flex items-center justify-center bg-white px-6 py-3.5 text-sm font-semibold !text-mbs-primary hover:bg-mbs-mint-soft transition-colors">Admission enquiries</Link>
+            <Link href="/contact" className="inline-flex items-center justify-center border border-white/60 px-6 py-3.5 text-sm font-semibold !text-white hover:bg-white/10 transition-colors">Contact the school</Link>
           </div>
         </div>
       </section>
@@ -65,7 +93,7 @@ export default function Home() {
             <h2 className="mt-4 font-display text-3xl md:text-4xl leading-tight tracking-[-0.02em] text-mbs-ink">Personal attention is part of the learning experience.</h2>
             <p className="mt-6 text-[0.97rem] leading-8 text-mbs-ink-muted">Our school photographs show pupils learning with teachers, taking part in group activities, and sharing everyday moments as a school community.</p>
             <p className="mt-4 text-[0.97rem] leading-8 text-mbs-ink-muted">The school’s digital portals also support learning and communication beyond the classroom, with resources for parents, students, and staff.</p>
-            <Link href="https://mbsonline.schoolsfocus.net/page/e_portals" className="btn-outline mt-8">Explore the school portals</Link>
+            <Link href="https://portal.mercanbrilliantschools.com.ng" className="btn-outline mt-8">Explore the school portals</Link>
           </div>
           <div className="order-1 lg:order-2 relative aspect-[5/4] overflow-hidden bg-mbs-outline-soft">
             <Image src="/images/gallery/gallery-18.jpeg" alt="A teacher assisting a pupil with schoolwork" fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />

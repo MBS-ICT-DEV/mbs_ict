@@ -5,9 +5,12 @@ export const site = {
   description: "Mercan Brilliant School is located at 6 Ogunjobi Street, Dopemu-Agege, Lagos State.",
   address: "6, Ogunjobi Street, Dopemu-Agege, Lagos State, Nigeria",
   phone: "+234 802 105 9190",
-  email: "",
+  phone2: "+234 806 087 2643",
+  email: "admission@mercanbrilliantschools.com.ng",
+  admissionsEmail: "admission@mercanbrilliantschools.com.ng",
+  hours: "Monday – Friday, 8:00am – 4:00pm",
   website: "https://mbsonline.schoolsfocus.net",
-  portal: "https://mbsonline.schoolsfocus.net/page/e_portals",
+  portal: "https://portal.mercanbrilliantschools.com.ng",
   socials: {
     facebook: "",
     instagram: "",
@@ -21,6 +24,12 @@ export const branches = [
     address: "6, Ogunjobi Street, Dopemu-Agege, Lagos State, Nigeria",
     phone: "+234 802 105 9190",
     note: "School contact address published on the school's online portal.",
+  },
+  {
+    name: "Mercan Brilliant School (Campus II)",
+    address: "7, Adewunmi Avenue, Ayobo - Ipaja, Lagos State",
+    phone: "+234 806 087 2643",
+    note: "Campus II serving families in the Ayobo-Ipaja area of Lagos.",
   },
 ];
 
@@ -43,8 +52,8 @@ export const values = [
 ];
 
 export const programmes = [
-  { title: "Learning Resources", description: "The school's online student portal provides lesson notes, assignments, homework, projects, CBT practice, and timetable information.", href: "https://mbsonline.schoolsfocus.net/page/e_portals", image: "/images/gallery/gallery-23.jpeg" },
-  { title: "Parent Services", description: "Parents can use the online portal to access fees, payments, results, attendance, and school announcements.", href: "https://mbsonline.schoolsfocus.net/page/e_portals", image: "/images/gallery/gallery-18.jpeg" },
+  { title: "Learning Resources", description: "The school's online student portal provides lesson notes, assignments, homework, projects, CBT practice, and timetable information.", href: "https://portal.mercanbrilliantschools.com.ng", image: "/images/gallery/gallery-23.jpeg" },
+  { title: "Parent Services", description: "Parents can use the online portal to access fees, payments, results, attendance, and school announcements.", href: "https://portal.mercanbrilliantschools.com.ng", image: "/images/gallery/gallery-18.jpeg" },
   { title: "Curriculum Resources", description: "The online curriculum area lists documents and printables for the school community.", href: "https://mbsonline.schoolsfocus.net/page/curriculum", image: "/images/gallery/gallery-16.jpeg" },
 ];
 
@@ -84,6 +93,33 @@ export const newsItems = [
 ];
 
 export const leadership: { name: string; role: string; image: string; bio: string }[] = [];
+
+export const staff = [
+  {
+    name: "Education Secretary",
+    role: "Education Secretary",
+    image: "/images/leadership/education-secretary.jpeg",
+    bio: "Supports the school's academic administration and learning standards.",
+  },
+  {
+    name: "Head of Activities",
+    role: "Head of Activities",
+    image: "/images/leadership/head-of-activities.jpeg",
+    bio: "Coordinates student activities and co-curricular programmes.",
+  },
+  {
+    name: "Head Teacher",
+    role: "Head Teacher, HQ Campus 1",
+    image: "/images/leadership/head-teacher-primary.jpeg",
+    bio: "Leads teaching and learning at HQ Campus 1.",
+  },
+  {
+    name: "Principal",
+    role: "Principal, HQ Campus 1",
+    image: "/images/leadership/principal.jpeg",
+    bio: "Provides leadership and oversight for Mercan Brilliant School.",
+  },
+];
 
 export const galleryImages = [
   { src: "/images/gallery/gallery-05.jpeg", alt: "Pupils raising their hands together" },

@@ -101,7 +101,7 @@ export function SiteHeader() {
             </nav>
 
             <div className="hidden xl:flex items-center gap-2 shrink-0">
-              <a href="https://mbsonline.schoolsfocus.net/page/e_portals" target="_blank" rel="noopener noreferrer" className="btn-outline !py-3 !px-4">School Portal</a>
+              <a href="https://portal.mercanbrilliantschools.com.ng" target="_blank" rel="noopener noreferrer" className="btn-outline !py-3 !px-4">School Portal</a>
               <Link href="/admissions" className="btn-primary !py-3 !px-4">Apply Now</Link>
             </div>
 
@@ -159,7 +159,7 @@ export function SiteHeader() {
                 );
               })}
               <Link href="/contact" onClick={() => setOpen(false)} className="py-3 text-[0.95rem] font-medium border-b border-mbs-outline-soft text-mbs-ink">Contact Us</Link>
-              <a href="https://mbsonline.schoolsfocus.net/page/e_portals" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="btn-outline mt-6 w-full">School Portal</a>
+              <a href="https://portal.mercanbrilliantschools.com.ng" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="btn-outline mt-6 w-full">School Portal</a>
               <Link href="/admissions" onClick={() => setOpen(false)} className="btn-primary mt-3 w-full">Apply for Admission</Link>
             </nav>
           </div>

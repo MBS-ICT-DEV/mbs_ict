@@ -46,11 +46,11 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="relative">
-            <div className="relative aspect-[5/4] overflow-hidden bg-mbs-canvas">
-              <Image src="/images/gallery/gallery-09.jpeg" alt="Students learning together at Mercan Brilliant Schools" fill className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
+            <div className="relative aspect-[5/4] overflow-hidden bg-mbs-canvas border border-mbs-outline-soft flex items-center justify-center p-10">
+              <Image src="/logo.png" alt="Mercan Brilliant School logo" fill className="object-contain p-8 md:p-12" sizes="(min-width: 1024px) 45vw, 100vw" />
             </div>
             <div className="hidden md:block absolute -bottom-5 -left-5 bg-mbs-mint-soft border border-mbs-outline-soft p-6 max-w-[280px]">
-              <p className="font-display text-3xl font-bold text-mbs-primary">15+</p>
+              <p className="font-display text-3xl font-bold text-mbs-primary">30+</p>
               <p className="mt-1 text-sm text-mbs-ink-muted leading-6">Years of shaping young minds with excellence and care.</p>
             </div>
           </div>
@@ -60,8 +60,8 @@ export default function AboutPage() {
       {/* History */}
       <section className="section-pad bg-mbs-canvas">
         <div className="container-shell grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-          <div className="relative aspect-[4/5] overflow-hidden bg-mbs-outline-soft">
-            <Image src="/images/gallery/gallery-03.jpeg" alt="A school gathering at Mercan Brilliant Schools" fill className="object-cover" sizes="(min-width: 1024px) 40vw, 100vw" />
+          <div className="relative aspect-[4/5] overflow-hidden bg-mbs-canvas border border-mbs-outline-soft flex items-center justify-center">
+            <Image src="/logo.png" alt="Mercan Brilliant School logo" fill className="object-contain p-10 md:p-14" sizes="(min-width: 1024px) 40vw, 100vw" />
           </div>
           <div>
             <SectionHeading
@@ -148,30 +148,30 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Principal's message */}
+      {/* Head of Activities' message */}
       <section className="section-pad bg-white">
         <div className="container-shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           <div className="relative aspect-[4/5] overflow-hidden bg-mbs-canvas">
-            <Image src="/images/leadership/principal.jpeg" alt="The Principal of Mercan Brilliant Schools" fill className="object-cover object-top" sizes="(min-width: 1024px) 38vw, 100vw" />
+            <Image src="/images/leadership/head-of-activities.jpeg" alt="Head of Activities at Mercan Brilliant School" fill className="object-cover object-top" sizes="(min-width: 1024px) 38vw, 100vw" />
           </div>
           <div>
             <SectionHeading
-              eyebrow="Principal's message"
-              title="Every child deserves the chance to become their best self."
+              eyebrow="Head of Activities' message"
+              title="Learning goes beyond the classroom."
             />
             <div className="mt-8 space-y-4 text-[0.97rem] leading-8 text-mbs-ink-muted">
               <p>
-                Welcome to {site.name}. It is our privilege to partner with you in your child&apos;s education. We understand the trust you place in us when you bring your child to our school, and we take that responsibility seriously.
+                Welcome to {site.name}. At MBS, we believe every child should have opportunities to learn, participate, and grow through meaningful school activities.
               </p>
               <p>
-                At MBS, we are committed to providing an environment where learners feel safe, valued, and challenged. Our teachers work with dedication to ensure that every student receives the support and guidance they need to succeed — not only in examinations, but in life.
+                Our activities are designed to support confidence, teamwork, discipline, and creativity alongside academics. We encourage pupils to discover their interests, develop their talents, and take part actively in school life.
               </p>
               <p>
-                We believe that discipline, integrity, and hard work are the foundations of lasting success. Together with our parents, we are raising a generation of young people who will make a positive difference in Nigeria and beyond.
+                By working together with parents and teachers, we help learners build character and skills that prepare them for success in school and beyond.
               </p>
             </div>
             <div className="mt-8 pt-6 border-t border-mbs-outline-soft">
-              <p className="font-display text-xl font-semibold text-mbs-ink">The Principal</p>
+              <p className="font-display text-xl font-semibold text-mbs-ink">Head of Activities</p>
               <p className="text-mbs-ink-muted mt-1">{site.name}</p>
             </div>
           </div>
@@ -241,7 +241,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-2 gap-6">
               {[
                 { value: "98%", label: "Pass rate in external exams" },
-                { value: "15+", label: "Years of academic service" },
+                { value: "30+", label: "Years of academic service" },
                 { value: "50+", label: "Awards and recognitions" },
                 { value: "1000+", label: "Successful graduates" },
               ].map((a) => (

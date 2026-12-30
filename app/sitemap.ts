@@ -10,9 +10,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/academics",
     "/admissions",
+    "/apply",
     "/student-life",
+    "/staff",
     "/news",
     "/contact",
+    "/ict",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified,

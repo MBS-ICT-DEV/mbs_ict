@@ -3,7 +3,9 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AdmissionModal } from "@/components/admission-modal";
 import { AnnouncementBar } from "@/components/announcement-bar";
+import { BackToTop } from "@/components/back-to-top";
 import { NewsletterModal } from "@/components/newsletter-modal";
+import { PortalModal } from "@/components/portal-modal";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { TopBar } from "@/components/top-bar";
@@ -87,6 +89,8 @@ export default function RootLayout({
         <SiteFooter />
         <AdmissionModal />
         <NewsletterModal />
+        <PortalModal />
+        <BackToTop />
       </body>
     </html>
   );

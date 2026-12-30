@@ -10,10 +10,10 @@ const campuses = [
     directions: "https://www.google.com/maps/search/?api=1&query=6.610652,3.316187",
   },
   {
-    name: "Ayobo Campus",
-    address: "7 Adewumi Avenue, Ayobo, Lagos",
-    embed: "https://www.google.com/maps?q=7+Adewumi+Avenue,+Ayobo,+Lagos,+Nigeria&z=16&output=embed",
-    directions: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("7 Adewumi Avenue, Ayobo, Lagos, Nigeria"),
+    name: "Campus II (Ayobo)",
+    address: "7, Adewunmi Avenue, Ayobo - Ipaja, Lagos State",
+    embed: "https://www.google.com/maps?q=7+Adewunmi+Avenue,+Ayobo+Ipaja,+Lagos,+Nigeria&z=16&output=embed",
+    directions: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("7, Adewunmi Avenue, Ayobo - Ipaja, Lagos State"),
   },
 ];
 
